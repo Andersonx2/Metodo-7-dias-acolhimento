@@ -393,6 +393,25 @@ h2 em{font-style:italic;color:var(--gold)}
 .confirmed{align-self:center;text-align:center;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:6px;font-weight:600}
 .day .n.pause{border-style:dashed;background:var(--surface-2)}
 
+/* ── Black Friday: tudo que é da Black some sozinho depois do prazo ── */
+html:not(.is-black) .only-black{display:none!important}
+.is-black .only-regular{display:none!important}
+.only-black s{opacity:.7}
+.black-bar{background:#0B1714;color:#F2EDE2;border-bottom:2px solid #D6B776}
+.black-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding-block:9px;text-align:center;font-size:14px;line-height:1.35}
+.black-bar b{color:#E8D4A4;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.black-bar .cd{font-variant-numeric:tabular-nums;font-weight:700;background:#1E2F2A;color:#FFFDF8;border-radius:6px;padding:2px 8px}
+.black-bar .bb-short{display:none}
+@media (max-width:560px){
+  .black-bar .wrap{flex-wrap:nowrap;gap:8px;padding-block:7px;font-size:12.5px}
+  .black-bar .bb-long{display:none}
+  .black-bar .bb-short{display:inline;white-space:nowrap}
+  .black-bar b{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+  .black-bar .cd{padding:2px 6px;white-space:nowrap}
+}
+.badge-black{display:inline-block;align-self:flex-start;background:#0B1714;color:#E8D4A4;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.price .old{font-family:var(--font-display);font-size:22px;color:var(--muted);text-decoration:line-through}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -404,8 +423,22 @@ window.M7D = {
   CHECKOUT_URL: "https://lastlink.com/p/CAE48DDBB/checkout-payment/",
   GTM_ID: "GTM-TKW5TWQT",
   DEADLINE: "",
-  PRECO: 67.00
+  PRECO: 67.00,
+  /* Black Friday: oferta própria na Lastlink, encerra sozinha no prazo */
+  BLACK_ATE: "2026-12-01T23:59:59-03:00",
+  BLACK_CHECKOUT_URL: "https://lastlink.com/p/C7BCCF5A5/checkout-payment/",
+  BLACK_PRECO: 47.00
 };
+(function(c){
+  var fim = new Date(c.BLACK_ATE).getTime();
+  c.BLACK = !isNaN(fim) && Date.now() < fim;
+  if(c.BLACK){
+    c.CHECKOUT_URL = c.BLACK_CHECKOUT_URL;
+    c.PRECO = c.BLACK_PRECO;
+    c.DEADLINE = c.BLACK_ATE;
+    document.documentElement.classList.add('is-black');
+  }
+})(window.M7D);
 </script>
 
 <script>
@@ -421,6 +454,14 @@ window.M7D = {
   f.parentNode.insertBefore(j, f);
 })();
 </script>
+
+<div class="black-bar only-black" role="region" aria-label="Oferta de Black Friday">
+  <div class="wrap">
+    <b>Black Friday</b>
+    <span class="bb-long">De R$ 67 por <strong>R$ 47</strong> até 01/12 às 23h59</span><span class="bb-short"><s>R$ 67</s> <strong>R$ 47</strong></span>
+    <span class="cd js-black-cd" aria-live="off">--</span>
+  </div>
+</div>
 
 <header class="topbar">
   <div class="wrap">
@@ -441,7 +482,7 @@ window.M7D = {
 
         <div class="stack-sm">
           <a class="btn btn-lg js-cta" data-cta="hero" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero minhas 8 mensagens prontas</a>
-          <p class="price-inline"><b>R$ 67 no Pix</b> ou 12x de R$ 7,14 · acesso imediato · 30 dias de garantia</p>
+          <p class="price-inline"><b class="only-regular">R$ 67 no Pix</b><span class="only-regular"> ou 12x de R$ 7,14</span><span class="only-black"><b>Black Friday: <s>R$ 67</s> R$ 47 no Pix</b> ou 9x de R$ 6,32</span> · acesso imediato · 30 dias de garantia</p>
         </div>
 
         <div class="selos">
@@ -502,7 +543,7 @@ window.M7D = {
           </div>
           <div class="res res-gain">
             <span class="res-lbl">Investimento no método</span>
-            <b>R$ 67</b>
+            <b><span class="only-regular">R$ 67</span><span class="only-black">R$ 47</span></b>
             <span class="res-note" id="calc-comparacao">menos da metade de uma sessão sua</span>
           </div>
         </div>
@@ -589,7 +630,7 @@ window.M7D = {
 
       <div class="stack-sm">
         <a class="btn btn-block js-cta" data-cta="mecanismo" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero a cadência completa</a>
-        <p class="cta-note center">R$ 67 no Pix ou 12x de R$ 7,14 · acesso imediato · 30 dias de garantia</p>
+        <p class="cta-note center"><span class="only-regular">R$ 67 no Pix ou 12x de R$ 7,14</span><span class="only-black"><s>R$ 67</s> R$ 47 no Pix ou 9x de R$ 6,32</span> · acesso imediato · 30 dias de garantia</p>
       </div>
     </div>
   </section>
@@ -735,11 +776,11 @@ window.M7D = {
         </ul>
       </div>
 
-      <p class="highlight">Com sessão de R$ 150, uma paciente que fica o primeiro mês representa <b>R$ 600</b>. O método custa <b>R$ 67</b>.</p>
+      <p class="highlight">Com sessão de R$ 150, uma paciente que fica o primeiro mês representa <b>R$ 600</b>. O método custa <b><span class="only-regular">R$ 67</span><span class="only-black">R$ 47</span></b>.</p>
 
       <div class="stack-sm">
         <a class="btn btn-block btn-lg js-cta" data-cta="kit" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero receber o kit completo</a>
-        <p class="cta-note center">R$ 67 no Pix ou 12x de R$ 7,14 · acesso imediato · 30 dias de garantia</p>
+        <p class="cta-note center"><span class="only-regular">R$ 67 no Pix ou 12x de R$ 7,14</span><span class="only-black"><s>R$ 67</s> R$ 47 no Pix ou 9x de R$ 6,32</span> · acesso imediato · 30 dias de garantia</p>
       </div>
     </div>
   </section>
@@ -783,7 +824,7 @@ window.M7D = {
           <p>É exatamente por isso que o preço só aparece no terceiro dia, depois do acolhimento e do plano. O método organiza a escuta, e a decisão continua sendo da pessoa, no tempo dela.</p>
         </div>
         <div class="objecao">
-          <p class="fala">“Sessenta e sete reais está caro pra mim agora.”</p>
+          <p class="fala"><span class="only-regular">“Sessenta e sete reais está caro pra mim agora.”</span><span class="only-black">“Quarenta e sete reais ainda pesa pra mim agora.”</span></p>
           <p>Você fez a conta lá em cima. Um único contato que vira paciente devolve esse valor na primeira sessão. E você tem 30 dias para testar com contatos reais antes de decidir ficar com ele.</p>
         </div>
         <div class="objecao">
@@ -827,18 +868,20 @@ window.M7D = {
   <section id="oferta" class="band">
     <div class="wrap stack-lg">
       <div class="offer">
-        <span class="badge">Acesso imediato</span>
+        <span class="badge only-regular">Acesso imediato</span>
+        <span class="badge-black only-black">Black Friday até 01/12</span>
         <div class="stack-sm">
           <h2>Método 7 Dias de Acolhimento</h2>
           <p class="muted small">Guia completo com a cadência de 8 mensagens, mais os seis materiais de aplicação. Acesso imediato e vitalício.</p>
         </div>
 
         <div class="price">
-          <span class="cur">R$</span><span class="big">67,00</span>
-          <span class="cond">à vista no Pix, ou 12x de R$ 7,14 no cartão</span>
+          <span class="old only-black">R$ 67</span>
+          <span class="cur">R$</span><span class="big"><span class="only-regular">67,00</span><span class="only-black">47,00</span></span>
+          <span class="cond"><span class="only-regular">à vista no Pix, ou 12x de R$ 7,14 no cartão</span><span class="only-black">à vista no Pix, ou 9x de R$ 6,32 no cartão</span></span>
         </div>
 
-        <p class="countdown" id="countdown" hidden>Condição encerra em <b id="cd-val">--</b></p>
+        <p class="countdown" id="countdown" hidden>Preço de Black Friday encerra em <b id="cd-val">--</b></p>
 
         <ul class="plain check small">
           <li>Guia do método com os oito textos prontos para copiar</li>
@@ -848,7 +891,7 @@ window.M7D = {
           <li>30 dias de garantia incondicional</li>
         </ul>
 
-        <a class="btn btn-block btn-lg js-cta" data-cta="oferta" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero começar hoje por R$ 67</a>
+        <a class="btn btn-block btn-lg js-cta" data-cta="oferta" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero começar hoje por <span class="only-regular">R$ 67</span><span class="only-black">R$ 47</span></a>
         <p class="cta-note center">Pagamento processado pela Lastlink. Pix ou cartão.</p>
       </div>
 
@@ -920,7 +963,7 @@ window.M7D = {
       <p class="muted">Alguém vai perguntar o valor da sua sessão esta semana. Com a cadência, essa conversa tem um caminho até a agenda.</p>
       <div class="stack-sm">
         <a class="btn btn-lg js-cta" data-cta="final" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero minhas 8 mensagens prontas</a>
-        <p class="price-inline">R$ 67 no Pix ou 12x de R$ 7,14 · 30 dias de garantia · acesso imediato</p>
+        <p class="price-inline"><span class="only-regular">R$ 67 no Pix ou 12x de R$ 7,14</span><span class="only-black"><s>R$ 67</s> R$ 47 no Pix ou 9x de R$ 6,32</span> · 30 dias de garantia · acesso imediato</p>
       </div>
     </div>
   </section>
@@ -937,7 +980,7 @@ window.M7D = {
 
 <div class="barra-fixa" id="barra-fixa">
   <div class="interno">
-    <div class="valor"><b>R$ 67</b><span>no Pix ou 12x · 30 dias de garantia</span></div>
+    <div class="valor"><b><span class="only-regular">R$ 67</span><span class="only-black">R$ 47</span></b><span><span class="only-regular">no Pix ou 12x · 30 dias de garantia</span><span class="only-black">Black Friday até 01/12 · 30 dias de garantia</span></span></div>
     <a class="btn js-cta" data-cta="barra-fixa" href="https://lastlink.com/p/CAE48DDBB/checkout-payment/">Quero as 8 mensagens</a>
   </div>
 </div>
@@ -961,6 +1004,11 @@ window.M7D = {
     return u.toString();
   }
 
+  /* 1b. Na Black, todos os botões apontam para a oferta de R$ 47 */
+  if(CFG.BLACK){
+    document.querySelectorAll('a[href*="lastlink.com/p/"]').forEach(function(a){ a.setAttribute('href', CFG.CHECKOUT_URL); });
+  }
+
   /* 2. Eventos de clique nos CTAs */
   document.querySelectorAll('.js-cta').forEach(function(el){
     el.addEventListener('click', function(){
@@ -976,7 +1024,7 @@ window.M7D = {
   });
 
   /* 3. ViewContent na carga */
-  dl.push({event:'ver_pagina_vendas', produto:'Metodo 7 Dias de Acolhimento', valor:CFG.PRECO, moeda:'BRL'});
+  dl.push({event:'ver_pagina_vendas', pagina:(location.pathname.indexOf('black')>-1?'black':'principal'), produto:'Metodo 7 Dias de Acolhimento', valor:CFG.PRECO, moeda:'BRL'});
 
   /* 4. Profundidade de rolagem */
   var marcos = [25,50,75,90], vistos = {};
@@ -1039,6 +1087,21 @@ window.M7D = {
   }
   [cV,cS,cC].forEach(function(el){ if(el) el.addEventListener('input', calcular); });
   calcular();
+
+  /* 6b. Contador da faixa Black; ao fim do prazo a página volta ao preço normal */
+  var cds = document.querySelectorAll('.js-black-cd');
+  var fimBlack = new Date(CFG.BLACK_ATE).getTime();
+  function tickBlack(){
+    if(!CFG.BLACK) return;
+    var r = fimBlack - Date.now();
+    if(r <= 0){ window.location.reload(); return; }
+    var d=Math.floor(r/86400000), h=Math.floor(r%86400000/3600000), m=Math.floor(r%3600000/60000), sg=Math.floor(r%60000/1000);
+    var raw = (d>0? d+'d ':'') + String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sg).padStart(2,'0');
+    var txt = (window.innerWidth<=560?'':'termina em ') + raw;
+    cds.forEach(function(el){ el.textContent = el.hasAttribute('data-raw') ? raw : txt; });
+  }
+  tickBlack();
+  if(CFG.BLACK) setInterval(tickBlack, 1000);
 
   /* 7. Contagem regressiva, só aparece com DEADLINE preenchido */
   var caixa = document.getElementById('countdown');
