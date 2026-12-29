@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Kit Primeiro Contato por R$5: checklist e 3 mensagens prontas para psicólogas retomarem a conversa com quem sumiu depois do primeiro oi no WhatsApp.">
+<meta name="description" content="Diagnóstico gratuito em 60 segundos: descubra onde o seu WhatsApp está perdendo pacientes e o que ajustar no primeiro contato.">
 <meta name="theme-color" content="#0B5345">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kit Primeiro Contato · Sessão Zero">
-<meta property="og:description" content="Checklist e 3 mensagens prontas para psicólogas responderem melhor o primeiro oi no WhatsApp.">
+<meta property="og:title" content="Diagnóstico do Primeiro Contato · Sessão Zero">
+<meta property="og:description" content="6 perguntas, 60 segundos: descubra onde o seu WhatsApp está perdendo pacientes.">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E6B57'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23E8D4A4' text-anchor='middle'%3E7%3C/text%3E%3C/svg%3E">
-<title>Kit Primeiro Contato · Sessão Zero</title>
+<title>Diagnóstico do Primeiro Contato · Sessão Zero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap">
 
 <script>
-/* Configuração da página. KIT_CHECKOUT_URL é o checkout do Kit (R$ 5) na Lastlink. */
+/* Configuração da página.
+   LEADS_ENDPOINT: URL do Apps Script que grava os cadastros na planilha.
+   KIT_CHECKOUT_URL: checkout do Kit (R$ 5) na Lastlink.
+   METODO_URL: página de vendas do Método. */
 window.KIT = {
+  LEADS_ENDPOINT: "https://script.google.com/macros/s/AKfycbx4VfUWXlVUSIFApTBgwbI5G8sGhngQpLXpHpBHx2UzYP9bC_RmsJct6p1UbWCuIjUE8Q/exec",
   KIT_CHECKOUT_URL: "https://lastlink.com/p/C005B06C5/checkout-payment/",
+  METODO_URL: "https://metodo.sessaozeropsi.com/",
   GTM_ID: "GTM-TKW5TWQT"
 };
 </script>
@@ -40,105 +45,172 @@ window.KIT = {
 <style>
 :root{
   --bg:#F6F2E9; --surface:#FFFDF8; --ink:#14322B; --muted:#5B6F67; --line:#E3DACA;
-  --accent:#0E6B57; --accent-soft:#DCEBE4; --gold-soft:#F3E7CC; --cta:#E0A83A; --cta-hover:#E8B651;
-  --on-deep:#FFFDF8; --on-deep-soft:rgba(255,253,248,.84); --on-deep-gold:#E8D4A4;
+  --accent:#0E6B57; --accent-soft:#DCEBE4; --gold:#8A6A2A; --gold-soft:#F3E7CC; --alert:#9A4423; --alert-soft:#F6E3D9;
+  --cta:#E0A83A; --cta-hover:#E8B651; --on-deep:#FFFDF8; --on-deep-soft:rgba(255,253,248,.84); --on-deep-gold:#E8D4A4;
   --deep:radial-gradient(760px 560px at 84% 12%, rgba(214,183,118,.22), transparent 62%),linear-gradient(122deg,#0A4C3F 0%,#0E6B57 55%,#0B5245 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{background:var(--deep);color:var(--on-deep);padding:44px 0 56px}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px;min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* Topo fixo com progresso */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.back{background:none;border:0;color:var(--muted);font-size:15px;font-weight:600;padding:6px 0;visibility:hidden}
+.back.on{visibility:visible}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.count{font-size:13px;color:var(--muted);font-weight:600;min-width:44px;text-align:right}
+
+/* Capa */
+.hero{background:var(--deep);color:var(--on-deep);min-height:100vh;display:flex;align-items:center;padding:40px 0}
 .kicker{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--cta);color:var(--ink);padding:6px 14px;border-radius:999px}
-h1{font-family:"Lora",Georgia,serif;font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.08;margin-top:18px}
-h1 em{font-style:italic;color:var(--on-deep-gold)}
-.lead{color:var(--on-deep-soft);font-size:18px;margin-top:16px;max-width:520px}
-ul.inc{list-style:none;margin-top:22px}
-ul.inc li{position:relative;padding-left:30px;margin-top:10px;color:var(--on-deep)}
-ul.inc li:before{content:"✓";position:absolute;left:0;top:0;color:var(--on-deep-gold);font-weight:700}
-.card{background:var(--surface);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 1px 2px rgba(20,50,43,.06),0 18px 40px rgba(0,0,0,.18)}
-.card h2{font-family:"Lora",serif;font-size:24px;line-height:1.2}
-.card p.sub{color:var(--muted);font-size:15px;margin-top:6px}
-fieldset{border:0;margin-top:20px}
-legend{font-weight:600;font-size:16px;margin-bottom:10px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.opt span{display:block;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px 10px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
-.opt input:checked + span{border-color:var(--accent);background:var(--accent-soft)}
-.opt input:focus-visible + span{outline:3px solid var(--cta);outline-offset:2px}
-.btn{display:block;width:100%;margin-top:22px;background:var(--cta);color:var(--ink);font-weight:700;font-size:18px;border:0;border-radius:14px;padding:16px;cursor:pointer}
+.hero h1{font-family:"Lora",Georgia,serif;font-weight:700;font-size:clamp(32px,7vw,46px);line-height:1.08;margin-top:18px}
+.hero h1 em{font-style:italic;color:var(--on-deep-gold)}
+.hero p{color:var(--on-deep-soft);font-size:18px;margin-top:16px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{font-size:14px;font-weight:600;border:1px solid rgba(255,253,248,.28);border-radius:999px;padding:6px 12px}
+.btn{display:block;width:100%;background:var(--cta);color:var(--ink);font-weight:700;font-size:18px;border:0;border-radius:14px;padding:17px;text-align:center;text-decoration:none}
 .btn:hover{background:var(--cta-hover)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
+.hero .btn{margin-top:28px}
 .fine{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
-.msg{display:none;margin-top:14px;font-size:14px;background:var(--gold-soft);border-radius:12px;padding:10px 12px}
-.preview{padding:56px 0}
-.preview h3{font-family:"Lora",serif;font-size:28px;line-height:1.2}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-.p{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.p b{display:block;font-size:16px}
-.p span{display:block;color:var(--muted);font-size:15px;margin-top:6px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
-@media (max-width:820px){.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.hero{padding-top:32px}}
+.hero .fine{color:var(--on-deep-soft)}
+
+/* Perguntas */
+.step{padding:34px 0 48px}
+.q{font-family:"Lora",Georgia,serif;font-weight:700;font-size:clamp(24px,5.5vw,30px);line-height:1.2}
+.qhelp{color:var(--muted);margin-top:8px;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px 18px;font-size:17px;font-weight:500;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--accent)}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt .l{flex:0 0 30px;height:30px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted)}
+.opt.sel .l{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Captura */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:22px}
+label.f{display:block;font-weight:600;font-size:15px;margin-top:16px}
+label.f:first-child{margin-top:0}
+input.t{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+input.t:focus{outline:none;border-color:var(--accent)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--muted);line-height:1.45}
+.chk input{margin-top:3px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--accent)}
+.err{display:none;margin-top:12px;font-size:14px;background:var(--alert-soft);color:var(--alert);border-radius:10px;padding:10px 12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.card .btn{margin-top:20px}
+
+/* Resultado */
+.res-head{background:var(--deep);color:var(--on-deep);padding:36px 0 30px}
+.res-head h2{font-family:"Lora",serif;font-size:clamp(26px,6vw,34px);line-height:1.15;margin-top:12px}
+.res-head p{color:var(--on-deep-soft);margin-top:10px}
+.score{display:inline-flex;align-items:baseline;gap:6px;margin-top:16px;background:rgba(255,253,248,.1);border:1px solid rgba(255,253,248,.22);border-radius:14px;padding:10px 16px}
+.score b{font-family:"Lora",serif;font-size:34px;color:var(--on-deep-gold)}
+.issues{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.issue{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--alert);border-radius:14px;padding:16px 18px}
+.issue.ok{border-left-color:var(--accent)}
+.issue b{display:block;font-size:16px}
+.issue span{display:block;color:var(--muted);font-size:15px;margin-top:6px}
+.offer{margin-top:30px;background:var(--surface);border:2px solid var(--cta);border-radius:20px;padding:24px}
+.offer .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold);padding:5px 12px;border-radius:999px}
+.offer h3{font-family:"Lora",serif;font-size:26px;line-height:1.2;margin-top:12px}
+.offer ul{list-style:none;margin-top:14px}
+.offer li{position:relative;padding-left:28px;margin-top:8px}
+.offer li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.price b{font-family:"Lora",serif;font-size:40px}
+.price span{color:var(--muted);font-size:15px}
+.offer .btn{margin-top:16px}
+.alt{display:block;text-align:center;margin-top:16px;color:var(--accent);font-weight:600;font-size:15px}
+.msg-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:22px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKW5TWQT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<header class="hero">
-  <div class="wrap grid">
-    <div>
-      <span class="kicker">Kit de entrada · R$5</span>
-      <h1>Kit Primeiro Contato: <em>do “oi” à primeira sessão</em></h1>
-      <p class="lead">Um checklist para revisar as suas conversas de WhatsApp em poucos minutos e três mensagens prontas para retomar o contato com quem sumiu depois do primeiro “oi”.</p>
-      <ul class="inc">
-        <li>Checklist com os 5 sinais de que o WhatsApp está afastando pacientes, cada um com o ajuste</li>
-        <li>3 mensagens prontas para quem sumiu, com o momento certo de enviar cada uma</li>
-        <li>Linguagem alinhada ao Código de Ética</li>
-      </ul>
-    </div>
-
-    <form class="card" id="kit-form" novalidate>
-      <h2>Garanta o kit por R$5</h2>
-      <p class="sub">Duas perguntas rápidas antes de abrir o pagamento.</p>
-
-      <fieldset>
-        <legend>Você é psicóloga ou psicólogo com CRP ativo?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="crp" value="sim" required><span>Sim</span></label>
-          <label class="opt"><input type="radio" name="crp" value="nao"><span>Ainda não</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Você atende particular?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="particular" value="sim" required><span>Sim</span></label>
-          <label class="opt"><input type="radio" name="particular" value="nao"><span>Não</span></label>
-        </div>
-      </fieldset>
-
-      <button class="btn" type="submit">Quero o kit por R$5</button>
-      <p class="msg" id="kit-msg" role="alert">Responda as duas perguntas para continuar.</p>
-      <p class="fine">Na próxima tela você paga R$5 por Pix ou cartão, em ambiente seguro da Lastlink, e recebe o kit na hora. Seus dados não são vendidos nem repassados.</p>
-    </form>
-  </div>
-</header>
-
-<section class="preview">
+<!-- Capa -->
+<section class="hero" id="s-intro">
   <div class="wrap">
-    <h3>O que tem dentro</h3>
-    <div class="cols">
-      <div class="p"><b>Checklist de 5 sinais</b><span>Você revisa as últimas cinco conversas e descobre onde o primeiro contato perde pacientes.</span></div>
-      <div class="p"><b>3 mensagens prontas</b><span>Para um dia, três dias e uma semana depois do último contato, sem pressão e sem silêncio.</span></div>
-      <div class="p"><b>Lembrete ético</b><span>O que evitar no WhatsApp para manter a conversa dentro do Código de Ética.</span></div>
-    </div>
+    <span class="kicker">Diagnóstico gratuito · Sessão Zero</span>
+    <h1>Descubra onde o seu WhatsApp está <em>perdendo pacientes</em></h1>
+    <p>Responda 6 perguntas sobre o seu primeiro contato e receba na hora os pontos que fazem a paciente sumir, com o ajuste para cada um.</p>
+    <div class="meta"><span>6 perguntas</span><span>60 segundos</span><span>Resultado na hora</span></div>
+    <button class="btn" id="start" type="button">Começar o diagnóstico</button>
+    <p class="fine">Feito para psicólogas e psicólogos que atendem pelo WhatsApp. Linguagem alinhada ao Código de Ética.</p>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">Sessão Zero · @sessaozero.psi</div>
-</footer>
+<!-- Quiz -->
+<div id="quiz" class="hidden">
+  <div class="top">
+    <div class="wrap">
+      <button class="back" id="back" type="button">← Voltar</button>
+      <div class="bar"><i id="bar"></i></div>
+      <span class="count" id="count">1/6</span>
+    </div>
+  </div>
+  <main class="wrap" id="steps"></main>
+</div>
+
+<!-- Captura -->
+<section id="s-capture" class="hidden">
+  <div class="top"><div class="wrap"><span class="back on" style="visibility:hidden">.</span><div class="bar"><i style="width:100%"></i></div><span class="count">Pronto</span></div></div>
+  <div class="wrap step">
+    <h2 class="q">Seu diagnóstico está pronto.</h2>
+    <p class="qhelp">Para onde eu envio o resultado e o material de apoio?</p>
+    <form class="card" id="lead-form" novalidate>
+      <label class="f" for="f-nome">Seu primeiro nome</label>
+      <input class="t" id="f-nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required>
+      <label class="f" for="f-email">Seu melhor e-mail</label>
+      <input class="t" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required>
+      <label class="f" for="f-whats">WhatsApp com DDD <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+      <input class="t" id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(48) 99999-9999">
+      <div class="hp" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="chk"><input type="checkbox" id="f-ok" required> <span>Concordo em receber o resultado e conteúdos do Sessão Zero por e-mail. Posso cancelar quando quiser e meus dados não são vendidos nem repassados.</span></label>
+      <p class="err" id="lead-err" role="alert"></p>
+      <button class="btn" type="submit" id="lead-btn">Ver meu resultado</button>
+    </form>
+  </div>
+</section>
+
+<!-- Resultado -->
+<section id="s-result" class="hidden">
+  <div class="res-head">
+    <div class="wrap">
+      <span class="kicker">Seu diagnóstico</span>
+      <h2 id="r-title"></h2>
+      <p id="r-sub"></p>
+      <div class="score"><b id="r-score">0</b><span>de 4 pontos de atenção</span></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:20px">
+    <div class="issues" id="r-issues"></div>
+
+    <div class="offer" id="r-offer">
+      <span class="tag">Próximo passo</span>
+      <h3>Kit Primeiro Contato</h3>
+      <p style="margin-top:8px;color:var(--muted)">O material para corrigir os pontos que apareceram no seu diagnóstico ainda hoje.</p>
+      <ul>
+        <li>Checklist dos 5 sinais, cada um com o ajuste</li>
+        <li>3 mensagens prontas para quem sumiu, com o momento certo de enviar</li>
+        <li>Lembrete ético para o WhatsApp</li>
+      </ul>
+      <div class="price"><b>R$5</b><span>pagamento único, por Pix ou cartão</span></div>
+      <a class="btn" id="r-buy" href="#">Quero o kit por R$5</a>
+      <a class="alt" id="r-metodo" href="#">Prefiro o Método completo, com as 8 mensagens</a>
+    </div>
+
+    <div class="msg-box hidden" id="r-other">
+      <p>Obrigado por responder. O Sessão Zero é feito para psicólogas e psicólogos com consultório. Se você está se formando, guarde este diagnóstico para quando começar a atender.</p>
+    </div>
+  </div>
+  <footer><div class="wrap">Sessão Zero · @sessaozero.psi</div></footer>
+</section>
 
 <script>
 (function(){
@@ -146,51 +218,151 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   var dl = window.dataLayer = window.dataLayer || [];
   var KEEP = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','src','sck'];
 
-  dl.push({event:'ver_pagina_kit', pagina:'kit'});
+  /* Perguntas. "flag" marca a resposta que vira ponto de atenção. */
+  var Q = [
+    {id:'perfil', q:'Você atende como psicóloga ou psicólogo?', help:'Assim eu ajusto o resultado para a sua realidade.',
+     o:[['crp','Sim, tenho CRP ativo'],['estudante','Ainda estou na graduação'],['outro','Não sou da psicologia']]},
+    {id:'atendimento', q:'Como você atende hoje?',
+     o:[['particular','Só particular'],['ambos','Particular e convênio'],['convenio','Só convênio']]},
+    {id:'volume', q:'Quantas pessoas novas te chamam no WhatsApp por semana?',
+     o:[['0-2','De 0 a 2'],['3-5','De 3 a 5'],['6+','6 ou mais']]},
+    {id:'preco', q:'Quando perguntam “quanto custa?”, o que você faz?',
+     o:[['direto','Mando o valor direto'],['explica','Explico como a sessão funciona antes'],['ligacao','Peço para a pessoa me ligar']], flag:['direto','ligacao']},
+    {id:'tempo', q:'Em quanto tempo você responde o primeiro “oi”?',
+     o:[['hora','Na mesma hora ou em poucas horas'],['dia','No mesmo dia'],['depois','No dia seguinte ou depois']], flag:['depois']},
+    {id:'pensar', q:'Depois que a pessoa diz “vou pensar”, o que acontece?',
+     o:[['acaba','A conversa acaba ali'],['lembrete','Mando um lembrete quando lembro'],['sequencia','Tenho uma sequência de retorno']], flag:['acaba','lembrete']}
+  ];
+  var ISSUES = {
+    preco:{t:'O valor chega antes do valor percebido', d:'Quem pergunta o preço quer saber se aquele espaço é para ela. Conte a duração, o formato e o que acontece no primeiro encontro, informe o valor e termine com uma pergunta.'},
+    tempo:{t:'A demora abre espaço para outra profissional', d:'Ative a mensagem de saudação do WhatsApp Business avisando em que horário você responde. A pessoa sabe que foi vista e espera.'},
+    pensar:{t:'O “vou pensar” encerra a conversa', d:'Acolha a decisão, deixe a porta aberta e retome em um, três e sete dias com mensagens curtas e sem pressão.'},
+    pergunta:{t:'A conversa termina sem próximo passo', d:'Feche cada mensagem com uma pergunta ou com dois horários para a pessoa escolher.'}
+  };
+  var answers = {};
+  var idx = 0;
 
-  function destino(qualificada){
-    var u;
-    try { u = new URL(CFG.KIT_CHECKOUT_URL); } catch(e){ return null; }
-    /* Só redireciona para o domínio da Lastlink */
-    if(u.protocol !== 'https:' || u.hostname !== 'lastlink.com') return null;
-    var atual = new URLSearchParams(window.location.search);
-    KEEP.forEach(function(k){
-      var v = atual.get(k);
-      if(v && v.length <= 200) u.searchParams.set(k, v);
+  var $ = function(id){ return document.getElementById(id); };
+  function show(id){ ['s-intro','quiz','s-capture','s-result'].forEach(function(s){ $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0,0); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  function renderStep(){
+    var item = Q[idx];
+    var box = $('steps'); box.textContent = '';
+    var wrap = el('div','step');
+    wrap.appendChild(el('h2','q',item.q));
+    if(item.help) wrap.appendChild(el('p','qhelp',item.help));
+    var opts = el('div','opts');
+    item.o.forEach(function(op, i){
+      var b = el('button','opt'); b.type = 'button';
+      if(answers[item.id] === op[0]) b.classList.add('sel');
+      b.appendChild(el('span','l',String.fromCharCode(65+i)));
+      b.appendChild(el('span',null,op[1]));
+      b.addEventListener('click', function(){ choose(item.id, op[0], b); });
+      opts.appendChild(b);
     });
-    u.searchParams.set('src', qualificada ? 'kit_qualificada' : 'kit_outros');
+    wrap.appendChild(opts);
+    box.appendChild(wrap);
+    $('bar').style.width = (idx / Q.length * 100) + '%';
+    $('count').textContent = (idx+1) + '/' + Q.length;
+    $('back').classList.toggle('on', idx > 0);
+  }
+
+  function choose(qid, val, btn){
+    answers[qid] = val;
+    btn.classList.add('sel');
+    dl.push({event:'quiz_resposta', pergunta:qid, resposta:val, passo:idx+1});
+    setTimeout(function(){
+      if(idx < Q.length - 1){ idx++; renderStep(); window.scrollTo(0,0); }
+      else { $('bar').style.width = '100%'; dl.push({event:'quiz_concluido'}); show('s-capture'); $('f-nome').focus(); }
+    }, 220);
+  }
+
+  $('start').addEventListener('click', function(){ dl.push({event:'quiz_inicio'}); show('quiz'); renderStep(); });
+  $('back').addEventListener('click', function(){ if(idx > 0){ idx--; renderStep(); } });
+
+  function qualificada(){ return answers.perfil === 'crp' && answers.atendimento !== 'convenio'; }
+
+  function utms(){
+    var out = {}; var p = new URLSearchParams(window.location.search);
+    KEEP.forEach(function(k){ var v = p.get(k); if(v && v.length <= 200) out[k] = v; });
+    return out;
+  }
+
+  function withParams(base, extra){
+    var u;
+    try { u = new URL(base); } catch(e){ return null; }
+    if(u.protocol !== 'https:') return null;
+    var all = Object.assign({}, utms(), extra || {});
+    Object.keys(all).forEach(function(k){ u.searchParams.set(k, all[k]); });
     return u.toString();
   }
 
-  var form = document.getElementById('kit-form');
-  var msg = document.getElementById('kit-msg');
-  form.addEventListener('submit', function(ev){
+  function onlyDigits(s){ return (s || '').replace(/\D+/g,''); }
+  function validEmail(s){ return /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/.test(s); }
+
+  function sendLead(data){
+    if(!CFG.LEADS_ENDPOINT) return Promise.resolve();
+    var body = new URLSearchParams();
+    Object.keys(data).forEach(function(k){ body.append(k, typeof data[k] === 'string' ? data[k] : JSON.stringify(data[k])); });
+    /* no-cors: o Apps Script não devolve cabeçalhos de CORS. O envio acontece mesmo sem ler a resposta. */
+    return fetch(CFG.LEADS_ENDPOINT, {method:'POST', mode:'no-cors', body:body, keepalive:true}).catch(function(){});
+  }
+
+  $('lead-form').addEventListener('submit', function(ev){
     ev.preventDefault();
-    var crp = form.querySelector('input[name="crp"]:checked');
-    var part = form.querySelector('input[name="particular"]:checked');
-    if(!crp || !part){ msg.style.display = 'block'; return; }
-    msg.style.display = 'none';
+    var err = $('lead-err'); err.style.display = 'none';
+    var nome = $('f-nome').value.trim();
+    var email = $('f-email').value.trim().toLowerCase();
+    var whats = onlyDigits($('f-whats').value);
+    var ok = $('f-ok').checked;
+    if($('f-site').value){ return; } /* robô */
+    var msg = '';
+    if(nome.length < 2) msg = 'Escreva o seu primeiro nome.';
+    else if(!validEmail(email)) msg = 'Confira o e-mail digitado.';
+    else if(whats && (whats.length < 10 || whats.length > 13)) msg = 'Confira o WhatsApp com DDD, ou deixe em branco.';
+    else if(!ok) msg = 'Marque a caixa de consentimento para ver o resultado.';
+    if(msg){ err.textContent = msg; err.style.display = 'block'; return; }
 
-    var qualificada = crp.value === 'sim' && part.value === 'sim';
-    var url = destino(qualificada);
-    if(!url){ msg.textContent = 'Não foi possível abrir o pagamento agora. Tente de novo em instantes.'; msg.style.display = 'block'; return; }
-
-    var btn = form.querySelector('button');
-    btn.disabled = true;
-    btn.textContent = 'Abrindo o pagamento...';
-
-    var saiu = false;
-    function ir(){ if(saiu) return; saiu = true; window.location.href = url; }
-    dl.push({
-      event: qualificada ? 'kit_lead_qualificada' : 'kit_lead_outros',
-      crp_ativo: crp.value,
-      atende_particular: part.value,
-      eventCallback: ir,
-      eventTimeout: 1200
-    });
-    /* Garante o redirecionamento mesmo se o GTM não responder */
-    setTimeout(ir, 1500);
+    var btn = $('lead-btn'); btn.disabled = true; btn.textContent = 'Gerando o seu resultado...';
+    var q = qualificada();
+    var payload = {nome:nome, email:email, whatsapp:whats, consentimento:'sim', respostas:answers, qualificada:q ? 'sim' : 'nao', pagina:'kit', origem:utms()};
+    dl.push({event: q ? 'kit_lead_qualificada' : 'kit_lead_outros', perfil:answers.perfil, atendimento:answers.atendimento});
+    sendLead(payload).then(function(){ renderResult(nome, q); });
   });
+
+  function renderResult(nome, q){
+    var list = [];
+    Q.forEach(function(item){ if(item.flag && item.flag.indexOf(answers[item.id]) > -1) list.push(item.id); });
+    if(answers.preco === 'direto' || answers.pensar === 'acaba') list.push('pergunta');
+    var n = list.length;
+    $('r-score').textContent = String(n);
+    $('r-title').textContent = nome + (n === 0 ? ', o seu primeiro contato está bem cuidado.' : n === 1 ? ', o seu primeiro contato tem 1 ponto que faz pacientes sumirem.' : ', o seu primeiro contato tem ' + n + ' pontos que fazem pacientes sumirem.');
+    var vol = answers.volume === '6+' ? 'Com 6 ou mais contatos por semana' : answers.volume === '3-5' ? 'Com 3 a 5 contatos por semana' : 'Com poucos contatos por semana';
+    $('r-sub').textContent = vol + ', cada conversa que fica pelo caminho pesa na sua agenda. Veja o que ajustar.';
+
+    var box = $('r-issues'); box.textContent = '';
+    if(n === 0){
+      var okc = el('div','issue ok'); okc.appendChild(el('b',null,'Você já faz o essencial')); okc.appendChild(el('span',null,'O próximo passo é ter mensagens prontas para cada etapa, para manter o mesmo cuidado mesmo nos dias corridos.')); box.appendChild(okc);
+    }
+    list.forEach(function(k){
+      var it = ISSUES[k]; var c = el('div','issue'); c.appendChild(el('b',null,it.t)); c.appendChild(el('span',null,it.d)); box.appendChild(c);
+    });
+    if(answers.atendimento !== 'particular'){
+      var cv = el('div','issue ok'); cv.appendChild(el('b',null,'Dica para quem também atende convênio')); cv.appendChild(el('span',null,'Quando perguntarem pelo convênio no particular, explique que você emite recibo para reembolso, caso o plano ofereça. A conversa continua.')); box.appendChild(cv);
+    }
+
+    var buy = withParams(CFG.KIT_CHECKOUT_URL, {src: q ? 'quiz_qualificada' : 'quiz_outros'});
+    var met = withParams(CFG.METODO_URL, {src:'quiz'});
+    if(buy) $('r-buy').href = buy;
+    if(met) $('r-metodo').href = met;
+    $('r-buy').addEventListener('click', function(){ dl.push({event:'kit_clique_compra'}); });
+
+    var naoPsi = answers.perfil !== 'crp';
+    $('r-offer').classList.toggle('hidden', answers.perfil === 'outro');
+    $('r-other').classList.toggle('hidden', !naoPsi);
+    show('s-result');
+  }
 })();
 </script>
 </body>
